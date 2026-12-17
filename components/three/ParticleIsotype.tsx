@@ -30,8 +30,8 @@ const POINT_SIZE = 0.018;
 const FALLBACK_COLOR = "#a89f88";
 
 /* Intro: parten dispersas y viajan a su lugar con easing (sin física) */
-const INTRO_DURATION = 2.1;
-const INTRO_MAX_DELAY = 0.6;
+const INTRO_DURATION = 1.3;
+const INTRO_MAX_DELAY = 0.4;
 /** Duración total de la intro (2.7s) */
 const INTRO_TOTAL = INTRO_DURATION + INTRO_MAX_DELAY;
 /** El header y el hero arrancan este tiempo antes de que termine la intro */
@@ -269,7 +269,9 @@ export function ParticleIsotype({ className = "" }: ParticleIsotypeProps) {
   // Al salir del home la señal se rearma para la próxima visita
   useEffect(() => resetIntro, []);
 
-  // Muestreo del SVG
+  // Muestreo del SVG. Con cacheComponents, Next no desmonta el home al navegar:
+  // lo oculta (<Activity>) y conserva estado y refs. Vaciar `data` al salir
+  // desmonta el canvas, así la intro arranca de cero y vuelve a avisar su fin.
   useEffect(() => {
     let cancelled = false;
     sampleIsotype(PARTICLE_COUNT, animated)
@@ -284,6 +286,7 @@ export function ParticleIsotype({ className = "" }: ParticleIsotypeProps) {
       });
     return () => {
       cancelled = true;
+      setData(null);
     };
   }, [animated]);
 

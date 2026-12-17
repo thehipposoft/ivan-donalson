@@ -11,7 +11,7 @@ export const heroContent = {
   // TODO(copy)
   lead: "Un espacio para entrenar la mente, explorar la percepción y volver a lo esencial.",
   primaryCta: "Ver canales oficiales",
-  secondaryCta: "Conocé a Ivan",
+  secondaryCta: "Conoce a Ivan",
 } as const;
 
 export const aboutContent = {
